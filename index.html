@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nena Ilustra – Cor, Textura & Calor</title>
+<meta name="description" content="Ilustrações em aquarela e artesanatos autorais inspirados na natureza, no cotidiano e no sagrado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f0e8;
+    --warm-white: #fff7f1;
+    --sage: #8a9e78;
+    --sage-dark: #687752;
+    --sage-light: #b8ccaa;
+    --brown: #b09278;
+    --brown-light: #c8b09a;
+    --terracotta: #ddb898;
+    --blush: #f5e4d8;
+    --muted-gold: #ddd0a8;
+    --dark: #42403a;
+    --text: #55524c;
+    --text-muted: #9a9590;
+    --border: rgba(104,119,82,0.14);
+    --shadow: rgba(58,54,48,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announcement-bar {
+    background: var(--sage-dark);
+    color: #f0eee8;
+    text-align: center;
+    padding: 9px 20px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+  }
+
+  .announcement-bar span { opacity: 0.5; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--warm-white);
+    position: relative;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(255,247,241,0.97);
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 140px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-wrap img {
+    height: 192px;
+    width: auto;
+  }
+
+  nav {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 3px;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--sage);
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover::after, nav a.active::after { width: 100%; }
+  nav a.active { color: var(--sage-dark); }
+
+  .header-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .header-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 1.1rem;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+  }
+
+  .header-actions button:hover { background: var(--cream); color: var(--sage-dark); }
+
+  .cart-badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    background: var(--terracotta);
+    color: white;
+    font-size: 0.6rem;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: sans-serif;
+    font-weight: 700;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 580px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .hero-image-side {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-side img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(18%) saturate(0.9) brightness(0.97);
+  }
+
+  .hero-image-side::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--cream));
+  }
+
+  .hero-content {
+    padding: 80px 60px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--sage-light);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+
+  .hero p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 380px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sage-dark);
+    color: #f8f3ec;
+    text-decoration: none;
+    padding: 14px 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    border-radius: 50px;
+    align-self: flex-start;
+  }
+
+  .btn-primary:hover { background: var(--sage); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--sage-dark);
+    text-decoration: none;
+    padding: 12px 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--sage);
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 50px;
+  }
+
+  .btn-secondary:hover { background: var(--sage-dark); color: var(--warm-white); }
+
+  /* Decorative botanical SVG overlays */
+  .botanical-deco {
+    position: absolute;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* ── FEATURES BAR ── */
+  .features-bar {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+
+  .features-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .feature-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-item strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+
+  .feature-item p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--sage-light);
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-section {
+    padding: 70px 0;
+    background: var(--warm-white);
+  }
+
+  .products-section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .section-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .section-header-row .section-header {
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .product-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px var(--shadow);
+  }
+
+  .product-image {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .product-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+    filter: sepia(12%) saturate(0.92) brightness(0.98);
+  }
+
+  .product-card:hover .product-image img { transform: scale(1.05); }
+
+  .product-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--terracotta);
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 50px;
+  }
+
+  .wishlist-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: rgba(250,247,242,0.9);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+  }
+
+  .wishlist-btn:hover { background: white; transform: scale(1.1); }
+
+  .product-info {
+    padding: 16px;
+  }
+
+  .product-category {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 5px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .product-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--brown);
+  }
+
+  .add-to-cart-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sage-dark);
+    color: #f8f3ec;
+    border: none;
+    padding: 9px 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .add-to-cart-btn:hover { background: var(--sage); }
+
+  .products-cta { text-align: center; }
+
+  /* ── ABOUT SECTION ── */
+  .about-section {
+    padding: 80px 0;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+  }
+
+  .about-image img {
+    width: 100%;
+    object-fit: contain;
+    display: block;
+    border: none;
+    border-radius: 0;
+    filter: none;
+    background: transparent;
+  }
+
+  .about-image::before { display: none; }
+
+  .about-content .section-header { text-align: left; }
+  .about-content .section-eyebrow { justify-content: flex-start; }
+  .about-content .section-eyebrow::before { display: none; }
+
+  .about-content p {
+    font-size: 0.97rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    padding: 70px 0;
+    background: var(--warm-white);
+  }
+
+  .testimonials-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+  }
+
+  .stars {
+    color: var(--muted-gold);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+
+  .testimonial-text {
+    font-style: italic;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testimonial-author img {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--blush);
+  }
+
+  .testimonial-author-info strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--dark);
+  }
+
+  .testimonial-author-info span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0;
+  }
+
+  .trust-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .trust-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+  .trust-item strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .trust-item p { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    padding: 70px 0;
+    background: var(--sage-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.04) 0%, transparent 70%);
+  }
+
+  .newsletter-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 32px;
+    text-align: center;
+    position: relative;
+  }
+
+  .newsletter-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 16px;
+  }
+
+  .newsletter-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .newsletter-inner p {
+    font-size: 0.92rem;
+    color: rgba(240,236,226,0.7);
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 14px 20px;
+    font-family: 'Lora', serif;
+    font-size: 0.88rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: var(--warm-white);
+    outline: none;
+    border-radius: 50px;
+  }
+
+  .newsletter-form input::placeholder { color: rgba(255,247,241,0.4); }
+  .newsletter-form input:focus { border-color: var(--sage-light); background: rgba(255,255,255,0.12); }
+
+  .newsletter-form button {
+    padding: 14px 22px;
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 50px;
+    white-space: nowrap;
+  }
+
+  .newsletter-form button:hover { background: var(--brown-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(240,236,226,0.75);
+    padding: 60px 0 28px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand img { height: 60px; width: auto; margin-bottom: 16px; filter: brightness(0.85); }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(240,236,226,0.55);
+    margin-bottom: 20px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(240,236,226,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(240,236,226,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .footer-social a:hover {
+    border-color: var(--sage-light);
+    color: var(--sage-light);
+  }
+
+  .footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(240,236,226,0.9);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 8px;
+  }
+
+  .footer-col ul li a {
+    color: rgba(240,236,226,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: rgba(240,236,226,0.9); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(240,236,226,0.08);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: rgba(240,236,226,0.35);
+  }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45,42,34,0.4);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+  }
+
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed;
+    top: 0; right: 0;
+    width: 380px;
+    height: 100vh;
+    background: var(--warm-white);
+    z-index: 201;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -20px 0 60px rgba(45,42,34,0.15);
+    border-radius: 20px 0 0 20px;
+  }
+
+  .cart-sidebar.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--dark);
+  }
+
+  .cart-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+
+  .cart-close:hover { color: var(--dark); }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+
+  .cart-empty {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--text-muted);
+  }
+
+  .cart-empty-icon { font-size: 3rem; margin-bottom: 16px; }
+
+  .cart-empty p { font-size: 0.9rem; line-height: 1.6; }
+
+  .cart-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .cart-item-img {
+    width: 70px; height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--cream);
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .cart-item-price {
+    font-size: 0.85rem;
+    color: var(--brown);
+    font-weight: 500;
+  }
+
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .qty-btn {
+    width: 24px; height: 24px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    color: var(--dark);
+    transition: all 0.2s;
+  }
+
+  .qty-btn:hover { background: var(--sage-dark); color: white; border-color: var(--sage-dark); }
+
+  .qty-val { font-size: 0.85rem; min-width: 20px; text-align: center; }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1rem;
+    transition: color 0.2s;
+    padding: 4px;
+  }
+
+  .remove-btn:hover { color: var(--terracotta); }
+
+  .cart-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--dark);
+  }
+
+  .cart-total strong { color: var(--brown); font-size: 1.1rem; }
+
+  .checkout-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--sage-dark);
+    color: var(--warm-white);
+    border: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: background 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .checkout-btn:hover { background: var(--sage); }
+
+  .cart-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45,42,34,0.5);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--warm-white);
+    max-width: 760px;
+    width: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 40px 80px rgba(45,42,34,0.2);
+    transform: translateY(30px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-image {
+    background: var(--cream);
+  }
+
+  .modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .modal-content {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: rgba(250,247,242,0.9);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1;
+  }
+
+  .modal-category {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+
+  .modal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .modal-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--brown);
+    margin-bottom: 16px;
+  }
+
+  .modal-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+
+  .modal .add-to-cart-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 0.85rem;
+  }
+
+  .modal-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+
+  .modal-whatsapp:hover { background: #1da851; }
+
+  /* ── SEARCH BAR ── */
+  .search-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(250,247,242,0.98);
+    z-index: 150;
+    padding: 20px 32px;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+
+  .search-overlay.open { transform: translateY(0); }
+
+  .search-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .search-inner input {
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid var(--sage);
+    background: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark);
+    outline: none;
+    padding: 8px 0;
+  }
+
+  .search-inner input::placeholder { color: var(--text-muted); }
+
+  /* ── TORN PAPER EDGE ── */
+  .torn-edge-bottom {
+    position: relative;
+    z-index: 1;
+  }
+  .torn-edge-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: var(--warm-white);
+    z-index: 2;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 L0,28 C12,22 18,30 28,25 C38,20 42,32 55,27 C68,22 72,34 85,29 C98,24 102,36 115,30 C128,24 133,38 148,32 C163,26 165,38 180,33 C195,28 198,40 214,35 C230,30 232,18 248,22 C264,26 265,38 282,33 C299,28 300,16 318,20 C336,24 337,36 354,31 C371,26 373,14 391,18 C409,22 410,34 428,29 C446,24 447,12 466,16 C485,20 485,32 504,27 C523,22 524,10 543,14 C562,18 562,30 582,25 C602,20 602,8 622,12 C642,16 642,28 663,23 C684,18 683,6 704,10 C725,14 725,26 746,21 C767,16 766,4 788,8 C810,12 809,24 831,19 C853,14 852,2 875,6 C898,10 897,22 920,17 C943,12 942,0 966,4 C990,8 989,20 1013,15 C1037,10 1036,-2 1061,2 C1086,6 1084,18 1110,13 C1136,8 1134,-4 1160,0 C1186,4 1184,16 1211,11 C1238,6 1236,-6 1263,-2 C1290,2 1288,14 1316,9 C1344,4 1342,-8 1370,-4 C1398,0 1396,12 1420,8 L1440,60 Z' fill='%23fff7f1'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 L0,28 C12,22 18,30 28,25 C38,20 42,32 55,27 C68,22 72,34 85,29 C98,24 102,36 115,30 C128,24 133,38 148,32 C163,26 165,38 180,33 C195,28 198,40 214,35 C230,30 232,18 248,22 C264,26 265,38 282,33 C299,28 300,16 318,20 C336,24 337,36 354,31 C371,26 373,14 391,18 C409,22 410,34 428,29 C446,24 447,12 466,16 C485,20 485,32 504,27 C523,22 524,10 543,14 C562,18 562,30 582,25 C602,20 602,8 622,12 C642,16 642,28 663,23 C684,18 683,6 704,10 C725,14 725,26 746,21 C767,16 766,4 788,8 C810,12 809,24 831,19 C853,14 852,2 875,6 C898,10 897,22 920,17 C943,12 942,0 966,4 C990,8 989,20 1013,15 C1037,10 1036,-2 1061,2 C1086,6 1084,18 1110,13 C1136,8 1134,-4 1160,0 C1186,4 1184,16 1211,11 C1238,6 1236,-6 1263,-2 C1290,2 1288,14 1316,9 C1344,4 1342,-8 1370,-4 C1398,0 1396,12 1420,8 L1440,60 Z' fill='%23fff7f1'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  .torn-edge-cream::after {
+    background: var(--cream);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 L0,28 C12,22 18,30 28,25 C38,20 42,32 55,27 C68,22 72,34 85,29 C98,24 102,36 115,30 C128,24 133,38 148,32 C163,26 165,38 180,33 C195,28 198,40 214,35 C230,30 232,18 248,22 C264,26 265,38 282,33 C299,28 300,16 318,20 C336,24 337,36 354,31 C371,26 373,14 391,18 C409,22 410,34 428,29 C446,24 447,12 466,16 C485,20 485,32 504,27 C523,22 524,10 543,14 C562,18 562,30 582,25 C602,20 602,8 622,12 C642,16 642,28 663,23 C684,18 683,6 704,10 C725,14 725,26 746,21 C767,16 766,4 788,8 C810,12 809,24 831,19 C853,14 852,2 875,6 C898,10 897,22 920,17 C943,12 942,0 966,4 C990,8 989,20 1013,15 C1037,10 1036,-2 1061,2 C1086,6 1084,18 1110,13 C1136,8 1134,-4 1160,0 C1186,4 1184,16 1211,11 C1238,6 1236,-6 1263,-2 C1290,2 1288,14 1316,9 C1344,4 1342,-8 1370,-4 C1398,0 1396,12 1420,8 L1440,60 Z' fill='%23f2ebe0'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 L0,28 C12,22 18,30 28,25 C38,20 42,32 55,27 C68,22 72,34 85,29 C98,24 102,36 115,30 C128,24 133,38 148,32 C163,26 165,38 180,33 C195,28 198,40 214,35 C230,30 232,18 248,22 C264,26 265,38 282,33 C299,28 300,16 318,20 C336,24 337,36 354,31 C371,26 373,14 391,18 C409,22 410,34 428,29 C446,24 447,12 466,16 C485,20 485,32 504,27 C523,22 524,10 543,14 C562,18 562,30 582,25 C602,20 602,8 622,12 C642,16 642,28 663,23 C684,18 683,6 704,10 C725,14 725,26 746,21 C767,16 766,4 788,8 C810,12 809,24 831,19 C853,14 852,2 875,6 C898,10 897,22 920,17 C943,12 942,0 966,4 C990,8 989,20 1013,15 C1037,10 1036,-2 1061,2 C1086,6 1084,18 1110,13 C1136,8 1134,-4 1160,0 C1186,4 1184,16 1211,11 C1238,6 1236,-6 1263,-2 C1290,2 1288,14 1316,9 C1344,4 1342,-8 1370,-4 C1398,0 1396,12 1420,8 L1440,60 Z' fill='%23f2ebe0'/%3E%3C/svg%3E");
+  }
+
+  /* ── PAGE BORDER BOTANICALS ── */
+  .page-botanical-left,
+  .page-botanical-right {
+    position: fixed;
+    top: 0;
+    width: 90px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.18;
+  }
+  .page-botanical-left { left: 0; }
+  .page-botanical-right { right: 0; transform: scaleX(-1); }
+
+  @media (max-width: 1400px) {
+    .page-botanical-left, .page-botanical-right { opacity: 0.10; width: 60px; }
+  }
+  @media (max-width: 1100px) {
+    .page-botanical-left, .page-botanical-right { display: none; }
+  }
+
+  /* ── PRODUCT IMAGE BOTANICAL CORNERS ── */
+  .product-card { overflow: visible; }
+  .product-image { overflow: hidden; border-radius: 18px 18px 0 0; }
+
+  /* ── ABOUT IMAGE BOTANICAL FRAME ── */
+  .about-image-botanical {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* ── SECTION BOTANICAL ACCENTS ── */
+  .section-botanical {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.13;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in-up { animation: fadeInUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .delay-3 { animation-delay: 0.3s; opacity: 0; }
+  .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+  /* ── FLOATING WHATSAPP ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 90;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: waPulse 2.5s ease-in-out infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+  }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.65), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── PERSONALIZADOS RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #personalizados > div { grid-template-columns: 1fr !important; gap: 36px !important; }
+  }
+
+  /* ── TRUST BAR ICONS BOTANICAL ── */
+  .trust-icon-botanical {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  /* ── PRODUCT CARD HOVER BOTANICAL ── */
+  .product-card:hover .card-botanical { opacity: 0.75; }
+  .card-botanical { transition: opacity 0.3s; }
+
+  /* ── SECTION DIVIDER ORNAMENT ── */
+  .section-ornament {
+    text-align: center;
+    margin: -8px 0 32px;
+    opacity: 0.5;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.4em;
+    color: var(--sage);
+  }
+
+  /* ── TESTIMONIAL CARD QUOTE MARK ── */
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--sage-light);
+    opacity: 0.18;
+    position: absolute;
+    top: 8px;
+    left: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonial-card { position: relative; }
+
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-image-side { display: none; }
+    .hero-content { padding: 60px 32px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-inner { grid-template-columns: repeat(2, 1fr); }
+    .trust-inner { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; gap: 16px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-image { max-width: 320px; margin: 0 auto; }
+  }
+
+  @media (max-width: 600px) {
+    .header-inner { padding: 12px 16px; grid-template-columns: auto 1fr auto; }
+    nav { display: none; }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .features-inner { grid-template-columns: 1fr; }
+    .trust-inner { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .cart-sidebar { width: 100%; }
+    .modal { grid-template-columns: 1fr; }
+    .modal-image { height: 200px; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form input { border-right: 1px solid rgba(255,255,255,0.2); border-radius: 50px; }
+    .newsletter-form button { border-radius: 50px; }
+    .hero-content { padding: 40px 20px; }
+    .products-section-inner, .about-inner, .testimonials-inner, .trust-inner,
+    .newsletter-inner, .footer-inner { padding: 0 16px; }
+    .section-header-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE BORDER BOTANICALS -->
+<svg class="page-botanical-left" viewBox="0 0 90 900" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Main stem -->
+  <path d="M45 900 Q40 780 50 650 Q55 550 42 420 Q30 300 48 160 Q55 80 45 0" stroke="#4a5a3d" stroke-width="1.8" fill="none"/>
+  <!-- Branches and leaves going right -->
+  <path d="M47 820 Q70 805 82 790" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="84" cy="788" rx="11" ry="7" transform="rotate(15 84 788)" fill="#6b7c5c"/>
+  <path d="M44 750 Q20 735 10 718" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="8" cy="716" rx="11" ry="7" transform="rotate(-20 8 716)" fill="#6b7c5c"/>
+  <path d="M48 680 Q72 660 80 640" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="82" cy="637" rx="13" ry="8" transform="rotate(10 82 637)" fill="#6b7c5c"/>
+  <path d="M43 600 Q18 588 8 570" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="5" cy="567" rx="13" ry="8" transform="rotate(-15 5 567)" fill="#6b7c5c"/>
+  <!-- Small flower at top -->
+  <path d="M46 520 Q68 500 76 480" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <circle cx="78" cy="476" r="5" fill="#c4845a" opacity="0.7"/>
+  <path d="M43 440 Q66 418 74 398" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="76" cy="395" rx="12" ry="7" transform="rotate(8 76 395)" fill="#6b7c5c"/>
+  <path d="M45 360 Q22 345 12 328" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="9" cy="325" rx="12" ry="7" transform="rotate(-18 9 325)" fill="#6b7c5c"/>
+  <path d="M48 280 Q72 258 80 238" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="82" cy="235" rx="14" ry="9" transform="rotate(12 82 235)" fill="#6b7c5c"/>
+  <!-- Tiny berries -->
+  <path d="M44 200 Q20 185 10 168" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <circle cx="7" cy="165" r="4" fill="#c4845a" opacity="0.6"/>
+  <circle cx="14" cy="160" r="3" fill="#c4845a" opacity="0.5"/>
+  <path d="M47 120 Q70 100 76 80" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="78" cy="77" rx="11" ry="7" transform="rotate(5 78 77)" fill="#6b7c5c"/>
+  <path d="M45 50 Q22 36 12 20" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="9" cy="17" rx="10" ry="6" transform="rotate(-10 9 17)" fill="#6b7c5c"/>
+  <!-- Extra tiny leaves -->
+  <ellipse cx="72" cy="720" rx="7" ry="4" transform="rotate(25 72 720)" fill="#8fa07a" opacity="0.6"/>
+  <ellipse cx="20" cy="640" rx="7" ry="4" transform="rotate(-25 20 640)" fill="#8fa07a" opacity="0.6"/>
+  <ellipse cx="70" cy="550" rx="8" ry="5" transform="rotate(18 70 550)" fill="#8fa07a" opacity="0.5"/>
+  <ellipse cx="18" cy="460" rx="8" ry="5" transform="rotate(-22 18 460)" fill="#8fa07a" opacity="0.5"/>
+</svg>
+
+<svg class="page-botanical-right" viewBox="0 0 90 900" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M45 900 Q40 780 50 650 Q55 550 42 420 Q30 300 48 160 Q55 80 45 0" stroke="#4a5a3d" stroke-width="1.8" fill="none"/>
+  <path d="M47 820 Q70 805 82 790" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="84" cy="788" rx="11" ry="7" transform="rotate(15 84 788)" fill="#6b7c5c"/>
+  <path d="M44 750 Q20 735 10 718" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="8" cy="716" rx="11" ry="7" transform="rotate(-20 8 716)" fill="#6b7c5c"/>
+  <path d="M48 680 Q72 660 80 640" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="82" cy="637" rx="13" ry="8" transform="rotate(10 82 637)" fill="#6b7c5c"/>
+  <path d="M43 600 Q18 588 8 570" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="5" cy="567" rx="13" ry="8" transform="rotate(-15 5 567)" fill="#6b7c5c"/>
+  <path d="M46 520 Q68 500 76 480" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <circle cx="78" cy="476" r="5" fill="#c4845a" opacity="0.7"/>
+  <path d="M43 440 Q66 418 74 398" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="76" cy="395" rx="12" ry="7" transform="rotate(8 76 395)" fill="#6b7c5c"/>
+  <path d="M45 360 Q22 345 12 328" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="9" cy="325" rx="12" ry="7" transform="rotate(-18 9 325)" fill="#6b7c5c"/>
+  <path d="M48 280 Q72 258 80 238" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="82" cy="235" rx="14" ry="9" transform="rotate(12 82 235)" fill="#6b7c5c"/>
+  <path d="M44 200 Q20 185 10 168" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <circle cx="7" cy="165" r="4" fill="#c4845a" opacity="0.6"/>
+  <circle cx="14" cy="160" r="3" fill="#c4845a" opacity="0.5"/>
+  <path d="M47 120 Q70 100 76 80" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="78" cy="77" rx="11" ry="7" transform="rotate(5 78 77)" fill="#6b7c5c"/>
+  <path d="M45 50 Q22 36 12 20" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+  <ellipse cx="9" cy="17" rx="10" ry="6" transform="rotate(-10 9 17)" fill="#6b7c5c"/>
+  <ellipse cx="72" cy="720" rx="7" ry="4" transform="rotate(25 72 720)" fill="#8fa07a" opacity="0.6"/>
+  <ellipse cx="20" cy="640" rx="7" ry="4" transform="rotate(-25 20 640)" fill="#8fa07a" opacity="0.6"/>
+  <ellipse cx="70" cy="550" rx="8" ry="5" transform="rotate(18 70 550)" fill="#8fa07a" opacity="0.5"/>
+  <ellipse cx="18" cy="460" rx="8" ry="5" transform="rotate(-22 18 460)" fill="#8fa07a" opacity="0.5"/>
+</svg>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <span>🌿 Feito à mão com amor</span>
+  <span>✦</span>
+  Arte que acolhe · Magia que conecta
+  <span>✦</span>
+  <span>🌙 Natureza que inspira</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <!-- Branch decorations flanking the full header -->
+  <img src="imgs/header-branch-left.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:auto;max-width:120px;object-fit:contain;object-position:left center;pointer-events:none;opacity:0.85;z-index:0">
+  <img src="imgs/header-branch-right.png" alt="" aria-hidden="true" style="position:absolute;right:0;top:0;height:100%;width:auto;max-width:120px;object-fit:contain;object-position:right center;pointer-events:none;opacity:0.85;z-index:0">
+  <div class="header-inner" style="position:relative;z-index:1">
+    <a href="#" class="logo-wrap">
+      <img src="imgs/logo.png" alt="Nena Ilustra – Cor, Textura e Calor">
+    </a>
+
+    <!-- Center: title flanked by title-branches -->
+    <div style="display:flex;align-items:center;gap:14px;justify-content:center">
+      <img src="imgs/title-branch-left.png" alt="" aria-hidden="true" style="height:36px;width:auto;opacity:0.9">
+      <span style="font-family:'Playfair Display',serif;font-size:2.9rem;font-weight:700;letter-spacing:0.18em;color:var(--sage-dark);text-transform:uppercase;white-space:nowrap">NENA ILUSTRA</span>
+      <img src="imgs/title-branch-right.png" alt="" aria-hidden="true" style="height:36px;width:auto;opacity:0.9">
+    </div>
+
+    <div class="header-actions">
+      <button onclick="toggleSearch()" title="Buscar"><img src="imgs/header-leaf-icon.png" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:middle;opacity:0.7"> Buscar</button>
+      <button title="Minha conta">👤</button>
+      <button onclick="toggleCart()" title="Carrinho" style="position:relative">
+        🛒
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+  <nav style="position:relative;z-index:1;display:flex;gap:28px;justify-content:center;padding:0 32px 12px;border-bottom:1px solid var(--border)">
+    <a href="#" class="active">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#personalizados">Personalizados</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-inner">
+    <input type="text" placeholder="Buscar produtos…" id="search-input" onkeydown="if(event.key==='Escape')toggleSearch()">
+    <button onclick="toggleSearch()" style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--text-muted)">✕</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero torn-edge-bottom" style="padding-bottom:0;display:block;position:relative;min-height:unset;background:var(--cream)">
+  <!-- Full-width hero image -->
+  <img src="imgs/hero.png" alt="Arte que acolhe, magia que conecta" style="width:100%;display:block;object-fit:cover;max-height:480px">
+  <!-- Button overlay: positioned absolutely over the right side, shifted 200px down + 100px right -->
+  <a href="#produtos" class="btn-primary fade-in-up" style="position:absolute;bottom:60px;right:300px;margin-bottom:0">
+    Ver Produtos
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar" style="padding:0;background:var(--warm-white)">
+  <img src="imgs/features-bar.png" alt="Feito à Mão · Inspirado na Natureza · Com Intenção · Peças Exclusivas" style="width:100%;display:block;max-height:110px;object-fit:contain;object-position:center">
+</div>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section torn-edge-cream" id="produtos" style="position:relative;overflow:visible">
+  <!-- Botanical accent top-right of section -->
+  <svg class="section-botanical" style="top:0;right:0;width:260px;height:320px;opacity:0.12" viewBox="0 0 260 320" fill="none">
+    <path d="M130 320 Q122 240 135 160 Q142 100 130 20 Q128 8 132 0" stroke="#4a5a3d" stroke-width="1.6" fill="none"/>
+    <path d="M133 260 Q168 242 180 222" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="183" cy="218" rx="15" ry="9" transform="rotate(12 183 218)" fill="#6b7c5c"/>
+    <path d="M128 190 Q94 175 82 155" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="78" cy="151" rx="15" ry="9" transform="rotate(-16 78 151)" fill="#6b7c5c"/>
+    <path d="M134 120 Q168 100 178 80" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="181" cy="76" rx="14" ry="9" transform="rotate(10 181 76)" fill="#6b7c5c"/>
+    <circle cx="172" cy="270" r="5" fill="#c4845a" opacity="0.7"/>
+    <circle cx="180" cy="264" r="4" fill="#c4845a" opacity="0.6"/>
+  </svg>
+  <!-- Botanical accent bottom-left -->
+  <svg class="section-botanical" style="bottom:60px;left:0;width:200px;height:240px;opacity:0.10" viewBox="0 0 200 240" fill="none">
+    <path d="M100 240 Q92 175 105 110 Q112 60 100 0" stroke="#4a5a3d" stroke-width="1.5" fill="none"/>
+    <path d="M103 190 Q136 172 148 152" stroke="#4a5a3d" stroke-width="1.1" fill="none"/>
+    <ellipse cx="151" cy="148" rx="14" ry="8" transform="rotate(14 151 148)" fill="#6b7c5c"/>
+    <path d="M98 130 Q66 116 54 98" stroke="#4a5a3d" stroke-width="1.1" fill="none"/>
+    <ellipse cx="50" cy="94" rx="14" ry="8" transform="rotate(-14 50 94)" fill="#6b7c5c"/>
+    <path d="M104 70 Q136 52 146 34" stroke="#4a5a3d" stroke-width="1.1" fill="none"/>
+    <ellipse cx="149" cy="30" rx="13" ry="8" transform="rotate(10 149 30)" fill="#6b7c5c"/>
+  </svg>
+  <div class="products-section-inner">
+    <div class="section-header-row">
+      <div class="section-header" style="text-align:left">
+        <div class="section-eyebrow" style="justify-content:flex-start"><span style="display:none"></span>Nosso ateliê</div>
+        <h2>Produtos em Destaque</h2>
+      </div>
+      <a href="#" class="btn-secondary">Ver Todos →</a>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="products-cta">
+      <a href="#" class="btn-secondary">Ver todos os produtos ✦</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section torn-edge-bottom" id="sobre" style="padding-bottom:80px;position:relative;overflow:visible">
+  <!-- about-branch: decorative twig on the far right, outside the content -->
+  <img src="imgs/about-branch.png" alt="" aria-hidden="true" style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);height:85%;width:auto;max-width:180px;object-fit:contain;pointer-events:none;opacity:0.7;z-index:2">
+
+  <!-- Rich botanical right side (keep as subtle bg) -->
+  <svg class="botanical-deco" style="right:140px;top:0;width:180px;height:600px;opacity:0.07" viewBox="0 0 260 600" fill="none">
+    <path d="M130 600 Q118 450 138 300 Q150 180 130 50 Q126 20 132 0" stroke="#4a5a3d" stroke-width="2" fill="none"/>
+    <path d="M134 510 Q170 490 185 468" stroke="#4a5a3d" stroke-width="1.4" fill="none"/>
+    <ellipse cx="188" cy="464" rx="18" ry="11" transform="rotate(14 188 464)" fill="#6b7c5c"/>
+    <path d="M126 420 Q88 402 74 380" stroke="#4a5a3d" stroke-width="1.4" fill="none"/>
+    <ellipse cx="70" cy="376" rx="18" ry="11" transform="rotate(-18 70 376)" fill="#6b7c5c"/>
+    <circle cx="180" cy="520" r="6" fill="#c4845a" opacity="0.7"/>
+    <path d="M200 350 L204 340 L208 350 L204 360 Z" fill="#c4a96a" opacity="0.4"/>
+  </svg>
+
+  <div class="about-inner">
+    <div class="about-image" style="position:relative">
+      <!-- about-img.png: rounded studio photo with leaf decoration baked in -->
+      <img src="imgs/about-img.png" alt="Sobre a artista Nena Ilustra" style="border:none;border-radius:0;filter:none;background:transparent">
+    </div>
+
+    <div class="about-content">
+      <div class="section-header" style="text-align:left;margin-bottom:12px">
+        <div class="section-eyebrow" style="justify-content:flex-start">Sobre Nena Ilustra</div>
+        <h2>Sobre a artista</h2>
+      </div>
+      <!-- about-separator between title and body text -->
+      <img src="imgs/about-separator.png" alt="" aria-hidden="true" style="display:block;width:180px;margin:0 0 20px 0;opacity:0.85">
+      <p>A Nena Ilustra nasceu do desejo de transformar sentimentos, natureza e cotidiano em arte que acolhe.</p>
+      <p>Cada ilustração carrega histórias, intenção e a beleza dos pequenos detalhes que muitas vezes passam despercebidos.</p>
+      <p>Aqui, tudo é feito à mão, com calma, amor e conexão com o sagrado que habita em cada um de nós.</p>
+      <a href="#contato" class="btn-primary" style="margin-top:20px">
+        Conhecer mais 🌸
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section torn-edge-cream" id="depoimentos" style="position:relative;overflow:hidden">
+  <!-- Botanical left deco -->
+  <svg style="position:absolute;left:0;top:0;width:180px;height:100%;pointer-events:none;opacity:0.09" viewBox="0 0 180 500" fill="none" preserveAspectRatio="xMinYMid meet">
+    <path d="M90 500 Q82 380 95 260 Q104 170 90 60 Q86 25 92 0" stroke="#4a5a3d" stroke-width="1.6" fill="none"/>
+    <path d="M93 420 Q126 400 140 378" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="143" cy="374" rx="16" ry="10" transform="rotate(12 143 374)" fill="#6b7c5c"/>
+    <path d="M88 330 Q56 314 42 292" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="38" cy="288" rx="16" ry="10" transform="rotate(-16 38 288)" fill="#6b7c5c"/>
+    <path d="M95 240 Q128 218 140 196" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="143" cy="192" rx="15" ry="9" transform="rotate(10 143 192)" fill="#6b7c5c"/>
+    <path d="M87 150 Q55 132 42 112" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="38" cy="108" rx="15" ry="9" transform="rotate(-14 38 108)" fill="#6b7c5c"/>
+    <circle cx="135" cy="432" r="5" fill="#c4845a" opacity="0.65"/>
+    <circle cx="144" cy="426" r="4" fill="#c4845a" opacity="0.55"/>
+    <!-- sparkle -->
+    <path d="M160 280 L163 272 L166 280 L163 288 Z" fill="#c4a96a" opacity="0.5"/>
+    <path d="M40 200 L43 193 L46 200 L43 207 Z" fill="#c4a96a" opacity="0.45"/>
+  </svg>
+  <!-- Botanical right deco -->
+  <svg style="position:absolute;right:0;top:0;width:180px;height:100%;pointer-events:none;opacity:0.09;transform:scaleX(-1)" viewBox="0 0 180 500" fill="none" preserveAspectRatio="xMinYMid meet">
+    <path d="M90 500 Q82 380 95 260 Q104 170 90 60 Q86 25 92 0" stroke="#4a5a3d" stroke-width="1.6" fill="none"/>
+    <path d="M93 420 Q126 400 140 378" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="143" cy="374" rx="16" ry="10" transform="rotate(12 143 374)" fill="#6b7c5c"/>
+    <path d="M88 330 Q56 314 42 292" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="38" cy="288" rx="16" ry="10" transform="rotate(-16 38 288)" fill="#6b7c5c"/>
+    <path d="M95 240 Q128 218 140 196" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="143" cy="192" rx="15" ry="9" transform="rotate(10 143 192)" fill="#6b7c5c"/>
+    <circle cx="135" cy="432" r="5" fill="#c4845a" opacity="0.65"/>
+    <path d="M160 280 L163 272 L166 280 L163 288 Z" fill="#c4a96a" opacity="0.5"/>
+  </svg>
+  <div class="testimonials-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">O que dizem nossas clientes</div>
+      <h2>Amor em cada palavra</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Cada detalhe transmite amor e cuidado. As peças são ainda mais lindas ao vivo! Fiquei encantada com a embalagem também."</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/80?img=1" alt="Juliana S.">
+          <div class="testimonial-author-info">
+            <strong>Juliana S.</strong>
+            <span>Cliente fiel desde 2023</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"A energia das ilustrações é incrível, me conectei com cada uma delas. Já presenteei várias amigas com as peças da Nena."</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/80?img=5" alt="Mariana L.">
+          <div class="testimonial-author-info">
+            <strong>Mariana L.</strong>
+            <span>Compradora verificada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Embalagem impecável, entrega rápida e muito carinho envolvido! Senti que cada peça foi feita especialmente para mim."</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/80?img=9" alt="Camila M.">
+          <div class="testimonial-author-info">
+            <strong>Camila M.</strong>
+            <span>Compradora verificada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">💳</div>
+      <div>
+        <strong>Pague com Pix</strong>
+        <p>Mais rapidez e segurança</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📦</div>
+      <div>
+        <strong>Entrega para todo Brasil</strong>
+        <p>Com carinho até você</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🎁</div>
+      <div>
+        <strong>Embalagem Afetiva</strong>
+        <p>Feita para encantar</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">💬</div>
+      <div>
+        <strong>Atendimento Humanizado</strong>
+        <p>Aqui você é especial</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PERSONALIZADOS SECTION -->
+<section id="personalizados" style="padding:70px 0;background:var(--cream);position:relative;overflow:hidden">
+  <!-- Botanical corners -->
+  <svg style="position:absolute;top:0;left:0;width:220px;height:280px;pointer-events:none;opacity:0.11" viewBox="0 0 220 280" fill="none">
+    <path d="M110 280 Q100 200 115 120 Q124 65 110 0" stroke="#4a5a3d" stroke-width="1.6" fill="none"/>
+    <path d="M113 220 Q148 200 162 178" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="165" cy="174" rx="16" ry="10" transform="rotate(12 165 174)" fill="#6b7c5c"/>
+    <path d="M108 150 Q74 132 60 112" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="56" cy="108" rx="15" ry="9" transform="rotate(-16 56 108)" fill="#6b7c5c"/>
+    <path d="M115 80 Q148 60 160 40" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="163" cy="36" rx="14" ry="9" transform="rotate(10 163 36)" fill="#6b7c5c"/>
+    <circle cx="156" cy="232" r="5" fill="#c4845a" opacity="0.65"/>
+    <circle cx="165" cy="226" r="4" fill="#c4845a" opacity="0.55"/>
+  </svg>
+  <svg style="position:absolute;bottom:0;right:0;width:220px;height:280px;pointer-events:none;opacity:0.11;transform:rotate(180deg)" viewBox="0 0 220 280" fill="none">
+    <path d="M110 280 Q100 200 115 120 Q124 65 110 0" stroke="#4a5a3d" stroke-width="1.6" fill="none"/>
+    <path d="M113 220 Q148 200 162 178" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="165" cy="174" rx="16" ry="10" transform="rotate(12 165 174)" fill="#6b7c5c"/>
+    <path d="M108 150 Q74 132 60 112" stroke="#4a5a3d" stroke-width="1.2" fill="none"/>
+    <ellipse cx="56" cy="108" rx="15" ry="9" transform="rotate(-16 56 108)" fill="#6b7c5c"/>
+    <circle cx="156" cy="232" r="5" fill="#c4845a" opacity="0.65"/>
+  </svg>
+
+  <div style="max-width:1100px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+    <div style="position:relative">
+      <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&q=85"
+        alt="Encomendas personalizadas"
+        style="width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:4px;display:block;filter:sepia(14%) saturate(0.93) brightness(0.97);border:1px solid var(--border)"
+        onerror="this.src='https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&q=80'">
+      <!-- Botanical frame corners on the image -->
+      <svg style="position:absolute;top:-16px;left:-16px;width:90px;height:110px;pointer-events:none;opacity:0.6" viewBox="0 0 90 110" fill="none">
+        <path d="M0 110 Q4 75 2 40 Q0 18 4 0" stroke="#6b7c5c" stroke-width="1.3" fill="none"/>
+        <path d="M3 85 Q28 70 36 54" stroke="#6b7c5c" stroke-width="1" fill="none"/>
+        <ellipse cx="38" cy="51" rx="11" ry="7" transform="rotate(14 38 51)" fill="#6b7c5c"/>
+        <path d="M2 48 Q-18 36 -26 20" stroke="#6b7c5c" stroke-width="1" fill="none"/>
+        <circle cx="30" cy="95" r="3.5" fill="#c4845a" opacity="0.7"/>
+      </svg>
+      <svg style="position:absolute;bottom:-14px;right:-14px;width:80px;height:100px;pointer-events:none;opacity:0.55;transform:rotate(180deg)" viewBox="0 0 80 100" fill="none">
+        <path d="M0 100 Q4 68 2 36 Q0 16 4 0" stroke="#6b7c5c" stroke-width="1.2" fill="none"/>
+        <path d="M3 76 Q26 62 34 46" stroke="#6b7c5c" stroke-width="1" fill="none"/>
+        <ellipse cx="36" cy="43" rx="10" ry="6" transform="rotate(12 36 43)" fill="#6b7c5c"/>
+        <circle cx="28" cy="86" r="3" fill="#c4845a" opacity="0.65"/>
+      </svg>
+    </div>
+
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:14px;display:flex;align-items:center;gap:10px">
+        <span style="width:36px;height:1px;background:var(--sage-light);display:inline-block"></span>
+        Arte com a sua história
+      </div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:600;color:var(--dark);margin-bottom:20px;line-height:1.2">
+        Encomendas<br><em style="color:var(--sage-dark);font-style:italic">Personalizadas</em>
+      </h2>
+      <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.9;margin-bottom:14px">
+        Quer uma ilustração que conte <em>a sua história</em>? Criamos peças únicas para presentear pessoas especiais, celebrar momentos sagrados ou decorar seu espaço com arte autoral.
+      </p>
+      <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.9;margin-bottom:28px">
+        Portraits, datas comemorativas, retratos de pets, mapas astrológicos ilustrados — cada encomenda nasce de uma conversa e é entregue com muito amor.
+      </p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px">
+        <div style="background:var(--warm-white);border:1px solid var(--border);border-radius:3px;padding:10px 16px;font-family:'Cormorant Garamond',serif;font-size:0.82rem;letter-spacing:0.06em;color:var(--sage-dark)">🌸 Portraits</div>
+        <div style="background:var(--warm-white);border:1px solid var(--border);border-radius:3px;padding:10px 16px;font-family:'Cormorant Garamond',serif;font-size:0.82rem;letter-spacing:0.06em;color:var(--sage-dark)">🐾 Pets</div>
+        <div style="background:var(--warm-white);border:1px solid var(--border);border-radius:3px;padding:10px 16px;font-family:'Cormorant Garamond',serif;font-size:0.82rem;letter-spacing:0.06em;color:var(--sage-dark)">✨ Mapas astrais</div>
+        <div style="background:var(--warm-white);border:1px solid var(--border);border-radius:3px;padding:10px 16px;font-family:'Cormorant Garamond',serif;font-size:0.82rem;letter-spacing:0.06em;color:var(--sage-dark)">🌙 Presente especial</div>
+      </div>
+      <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20encomendar%20uma%20ilustração%20personalizada%20🌿" target="_blank" class="btn-primary">
+        Solicitar orçamento via WhatsApp
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" style="position:relative;overflow:hidden">
+  <!-- Botanical accent inside newsletter (light, on dark bg) -->
+  <svg style="position:absolute;left:0;top:0;width:200px;height:100%;pointer-events:none;opacity:0.08" viewBox="0 0 200 400" fill="none" preserveAspectRatio="xMinYMid meet">
+    <path d="M100 400 Q90 290 106 180 Q116 100 100 10" stroke="#f5f0e8" stroke-width="1.5" fill="none"/>
+    <path d="M104 320 Q138 298 150 276" stroke="#f5f0e8" stroke-width="1.1" fill="none"/>
+    <ellipse cx="153" cy="272" rx="16" ry="10" transform="rotate(12 153 272)" fill="#e8dfd0"/>
+    <path d="M98 230 Q64 214 50 192" stroke="#f5f0e8" stroke-width="1.1" fill="none"/>
+    <ellipse cx="46" cy="188" rx="16" ry="10" transform="rotate(-14 46 188)" fill="#e8dfd0"/>
+    <path d="M105 140 Q138 118 150 96" stroke="#f5f0e8" stroke-width="1.1" fill="none"/>
+    <ellipse cx="153" cy="92" rx="15" ry="9" transform="rotate(10 153 92)" fill="#e8dfd0"/>
+    <circle cx="144" cy="332" r="5" fill="#e8c4b0" opacity="0.6"/>
+  </svg>
+  <svg style="position:absolute;right:0;top:0;width:200px;height:100%;pointer-events:none;opacity:0.08;transform:scaleX(-1)" viewBox="0 0 200 400" fill="none" preserveAspectRatio="xMinYMid meet">
+    <path d="M100 400 Q90 290 106 180 Q116 100 100 10" stroke="#f5f0e8" stroke-width="1.5" fill="none"/>
+    <path d="M104 320 Q138 298 150 276" stroke="#f5f0e8" stroke-width="1.1" fill="none"/>
+    <ellipse cx="153" cy="272" rx="16" ry="10" transform="rotate(12 153 272)" fill="#e8dfd0"/>
+    <path d="M98 230 Q64 214 50 192" stroke="#f5f0e8" stroke-width="1.1" fill="none"/>
+    <ellipse cx="46" cy="188" rx="16" ry="10" transform="rotate(-14 46 188)" fill="#e8dfd0"/>
+    <circle cx="144" cy="332" r="5" fill="#e8c4b0" opacity="0.6"/>
+    <path d="M160 200 L164 190 L168 200 L164 210 Z" fill="#f5f0e8" opacity="0.35"/>
+  </svg>
+  <div class="newsletter-inner">
+    <div class="newsletter-eyebrow">✦ Clube da Magia ✦</div>
+    <h2>Entre no círculo</h2>
+    <p>Receba novidades, lançamentos e conteúdos exclusivos da Nena Ilustra. Sem spam, só amor.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="Seu melhor e-mail…" required id="newsletter-email">
+      <button type="submit">✦ Entrar</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/mnt/user-data/uploads/logo.png" alt="Nena Ilustra">
+        <p>Arte que acolhe, magia que conecta. Ilustrações autorais feitas com amor e intenção.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" title="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="#" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#">Início</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#">Personalizados</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Perguntas Frequentes</a></li>
+          <li><a href="#">Trocas e Devoluções</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.82rem;color:rgba(240,236,226,0.5);line-height:1.6;margin-bottom:12px">Receba novidades e lançamentos exclusivos da Nena Ilustra.</p>
+        <form onsubmit="handleNewsletter(event)" style="display:flex;flex-direction:column;gap:8px">
+          <input type="email" placeholder="Seu e-mail" required style="padding:10px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:var(--cream);font-family:inherit;font-size:0.82rem;border-radius:2px;outline:none">
+          <button type="submit" style="padding:10px;background:var(--sage);color:var(--cream);border:none;font-family:'Cormorant Garamond',serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background 0.2s" onmouseover="this.style.background='var(--sage-dark)'" onmouseout="this.style.background='var(--sage)'">Inscrever ✦</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Nena Ilustra. Todos os direitos reservados.</span>
+      <span>Feito com amor e magia 🌿</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Meu Carrinho 🛒</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-container">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🌿</div>
+      <p>Seu carrinho está vazio.<br>Explore nossas peças e encontre<br>algo especial para você.</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cart-total">R$ 0,00</strong>
+    </div>
+    <button class="checkout-btn" onclick="handleCheckout()">Finalizar Pedido via WhatsApp 💬</button>
+    <div class="cart-note">🔒 Compra segura · Pague com Pix ou cartão</div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="product-modal">
+    <div class="modal-image">
+      <img id="modal-img" src="" alt="">
+    </div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModalDirect()" style="position:static;margin-left:auto;margin-bottom:12px">✕</button>
+      <div class="modal-category" id="modal-category"></div>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-price" id="modal-price"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <button class="add-to-cart-btn" onclick="addToCartFromModal()">
+        🛒 Adicionar ao Carrinho
+      </button>
+      <a class="modal-whatsapp" id="modal-whatsapp" href="#" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Comprar via WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a class="whatsapp-float" href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20da%20Nena%20Ilustra%20e%20gostaria%20de%20saber%20mais%20🌿" target="_blank" title="Fale conosco no WhatsApp" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ── PRODUCTS DATA ──
+const products = [
+  {
+    id: 1,
+    name: "Print Aquarela – Lua",
+    category: "Ilustração",
+    desc: "Ilustração original em aquarela, impressa em papel de alta qualidade. Moldura não inclusa.",
+    price: 45.00,
+    badge: "Destaque",
+    img: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Belíssima ilustração em aquarela com motivos lunares e botânicos. Impressa em papel texturizado 300g. Perfeita para decorar ambientes com arte autoral. Acompanha certificado de autenticidade."
+  },
+  {
+    id: 2,
+    name: "Kit de Adesivos – Botânica",
+    category: "Papelaria",
+    desc: "Kit com 6 adesivos temáticos em vinil plastificado",
+    price: 25.00,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1604147706283-d7119b5b822c?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Kit com 6 adesivos botânicos ilustrados à mão em aquarela, impressos em vinil de alta qualidade. Resistentes à água e ao sol. Perfeitos para personalizar cadernos, garrafas e mais."
+  },
+  {
+    id: 3,
+    name: "Marcadores de Página",
+    category: "Papelaria",
+    desc: "Kit com 3 marcadores ilustrados, plastificados",
+    price: 20.00,
+    badge: "Novo",
+    img: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Kit com 3 marcadores de página com ilustrações botânicas e mágicas em aquarela. Acabamento plastificado fosco, durável e charmoso. Tamanho padrão 5x15cm."
+  },
+  {
+    id: 4,
+    name: "Caderno Artesanal",
+    category: "Papelaria",
+    desc: "Capa ilustrada à mão, papel pólen 90g",
+    price: 60.00,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Caderno com capa ilustrada à mão com motivos cottagecore e natureza. Papel pólen 90g, 80 folhas pautadas. Costura artesanal à vista. Cada exemplar é único."
+  },
+  {
+    id: 5,
+    name: "Vela Botânica",
+    category: "Aromas",
+    desc: "Vela de soja com ervas naturais e essência floral",
+    price: 38.00,
+    badge: "Exclusivo",
+    img: "https://images.unsplash.com/photo-1608181831718-de0d2ecb36a3?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Vela 100% soja com ervas naturais secas e essência floral delicada. Pote de vidro reutilizável com ilustração exclusiva. Queima de até 30 horas. Ideal como presente afetivo."
+  },
+  {
+    id: 6,
+    name: "Postcard – Floresta Sagrada",
+    category: "Ilustração",
+    desc: "Cartão postal em aquarela, formato 10x15cm",
+    price: 15.00,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Cartão postal com ilustração em aquarela da série Floresta Sagrada. Papel 300g, acabamento fosco. Perfeito para enviar com amor ou emoldurar."
+  },
+  {
+    id: 7,
+    name: "Pouch Bordado",
+    category: "Artesanato",
+    desc: "Necessaire de tecido com bordado floral à mão",
+    price: 55.00,
+    badge: "Edição Limitada",
+    img: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Necessaire confeccionada em linho com bordado floral 100% à mão. Forro interno impermeável. Fechamento por zíper de metal. Cada peça é única e leva horas de trabalho artesanal."
+  },
+  {
+    id: 8,
+    name: "Print – Bruxinha Florista",
+    category: "Ilustração",
+    desc: "Ilustração aquarela, disponível em 3 tamanhos",
+    price: 52.00,
+    badge: "Mais Vendido",
+    img: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500&q=85",
+    whatsapp: "5511999999999",
+    longDesc: "Encantadora ilustração de bruxinha entre flores e cogumelos. Aquarela original digitalizada e impressa em papel Fine Art 300g. Disponível nos formatos A5, A4 e A3. Cada tamanho com preço distinto."
+  }
+];
+
+let cart = [];
+let currentModalProduct = null;
+
+// Botanical corner SVGs for product cards (rotated per card for variety)
+const botanicalCorners = [
+  `<svg style="position:absolute;top:-2px;right:-2px;width:56px;height:56px;pointer-events:none;z-index:4;opacity:0.55" viewBox="0 0 56 56" fill="none"><path d="M56 0 Q40 8 30 22 Q20 36 8 56" stroke="#6b7c5c" stroke-width="1.2" fill="none"/><ellipse cx="20" cy="38" rx="9" ry="5.5" transform="rotate(-30 20 38)" fill="#6b7c5c"/><ellipse cx="38" cy="18" rx="9" ry="5.5" transform="rotate(-50 38 18)" fill="#6b7c5c"/><circle cx="12" cy="50" r="3" fill="#c4845a" opacity="0.7"/></svg>`,
+  `<svg style="position:absolute;top:-2px;right:-2px;width:52px;height:52px;pointer-events:none;z-index:4;opacity:0.5" viewBox="0 0 52 52" fill="none"><path d="M52 0 Q36 10 26 24 Q16 38 4 52" stroke="#6b7c5c" stroke-width="1.1" fill="none"/><ellipse cx="18" cy="35" rx="8" ry="5" transform="rotate(-28 18 35)" fill="#8fa07a"/><ellipse cx="36" cy="16" rx="8" ry="5" transform="rotate(-52 36 16)" fill="#8fa07a"/><circle cx="8" cy="46" r="2.5" fill="#c4845a" opacity="0.65"/><circle cx="14" cy="42" r="2" fill="#c4845a" opacity="0.55"/></svg>`,
+  `<svg style="position:absolute;top:-2px;right:-2px;width:60px;height:60px;pointer-events:none;z-index:4;opacity:0.5" viewBox="0 0 60 60" fill="none"><path d="M60 0 Q42 10 32 26 Q20 42 6 60" stroke="#4a5a3d" stroke-width="1.3" fill="none"/><ellipse cx="22" cy="40" rx="10" ry="6" transform="rotate(-32 22 40)" fill="#6b7c5c"/><ellipse cx="42" cy="18" rx="10" ry="6" transform="rotate(-55 42 18)" fill="#6b7c5c"/></svg>`,
+  `<svg style="position:absolute;top:-2px;right:-2px;width:50px;height:50px;pointer-events:none;z-index:4;opacity:0.45" viewBox="0 0 50 50" fill="none"><path d="M50 0 Q34 8 25 22 Q14 36 2 50" stroke="#6b7c5c" stroke-width="1.1" fill="none"/><ellipse cx="16" cy="33" rx="8" ry="5" transform="rotate(-28 16 33)" fill="#8fa07a"/><circle cx="6" cy="44" r="3" fill="#c4845a" opacity="0.6"/></svg>`,
+];
+
+// ── RENDER PRODUCTS ──
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = products.map((p, idx) => `
+    <div class="product-card" onclick="openModal(${p.id})" style="position:relative">
+      ${botanicalCorners[idx % botanicalCorners.length]}
+      <div class="product-image">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=400&q=80'">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" title="Favoritar">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">R$ ${p.price.toFixed(2).replace('.', ',')}</div>
+          <button class="add-to-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})">
+            🛒 Comprar
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── WISHLIST ──
+function toggleWishlist(btn) {
+  const isLiked = btn.textContent === '❤️';
+  btn.textContent = isLiked ? '🤍' : '❤️';
+}
+
+// ── CART ──
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartUI();
+  toggleCart();
+}
+
+function addToCartFromModal() {
+  if (!currentModalProduct) return;
+  addToCart(currentModalProduct.id);
+  closeModalDirect();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+
+  const container = document.getElementById('cart-items-container');
+  const footer = document.getElementById('cart-footer');
+
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🌿</div><p>Seu carrinho está vazio.<br>Explore nossas peças e encontre<br>algo especial para você.</p></div>`;
+    footer.style.display = 'none';
+  } else {
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img class="cart-item-img" src="${item.img}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=200&q=60'">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+        <button class="remove-btn" onclick="removeFromCart(${item.id})" title="Remover">🗑</button>
+      </div>
+    `).join('');
+    footer.style.display = 'block';
+  }
+}
+
+function handleCheckout() {
+  const itemsList = cart.map(i => `- ${i.name} (x${i.qty}) - R$ ${(i.price * i.qty).toFixed(2).replace('.', ',')}`).join('%0A');
+  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const msg = `Olá! Gostaria de fazer um pedido na Nena Ilustra:%0A%0A${itemsList}%0A%0A*Total: R$ ${total.toFixed(2).replace('.', ',')}*%0A%0AAguardo instruções para pagamento! 🌿`;
+  window.open(`https://wa.me/5511999999999?text=${msg}`, '_blank');
+}
+
+// ── CART TOGGLE ──
+function toggleCart() {
+  const overlay = document.getElementById('cart-overlay');
+  const sidebar = document.getElementById('cart-sidebar');
+  overlay.classList.toggle('open');
+  sidebar.classList.toggle('open');
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const p = products.find(prod => prod.id === id);
+  if (!p) return;
+  currentModalProduct = p;
+
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-img').alt = p.name;
+  document.getElementById('modal-category').textContent = p.category;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-price').textContent = 'R$ ' + p.price.toFixed(2).replace('.', ',');
+  document.getElementById('modal-desc').textContent = p.longDesc;
+
+  const msg = `Olá! Tenho interesse no produto: ${p.name} (R$ ${p.price.toFixed(2).replace('.', ',')}) 🌿`;
+  document.getElementById('modal-whatsapp').href = `https://wa.me/${p.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  currentModalProduct = null;
+}
+
+// ── SEARCH ──
+function toggleSearch() {
+  const overlay = document.getElementById('search-overlay');
+  overlay.classList.toggle('open');
+  if (overlay.classList.contains('open')) {
+    setTimeout(() => document.getElementById('search-input').focus(), 100);
+  }
+}
+
+// ── NEWSLETTER ──
+function handleNewsletter(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input').value;
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Inscrito!';
+  btn.style.background = 'var(--sage)';
+  setTimeout(() => {
+    btn.textContent = '✦ Entrar';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// ── KEYBOARD CLOSE ──
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModalDirect();
+    if (document.getElementById('cart-sidebar').classList.contains('open')) toggleCart();
+    if (document.getElementById('search-overlay').classList.contains('open')) toggleSearch();
+  }
+});
+
+// ── INIT ──
+renderProducts();
+</script>
+</body>
+</html>
